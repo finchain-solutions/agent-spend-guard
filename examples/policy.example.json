@@ -1,0 +1,35 @@
+{
+  "currency": "USD",
+  "approval_ttl_seconds": 3600,
+  "org": {"daily_limit": "1000.00", "monthly_limit": "10000.00"},
+  "teams": {
+    "research": {"daily_limit": "300.00", "monthly_limit": "3000.00"},
+    "ops": {"daily_limit": "500.00", "monthly_limit": "5000.00"}
+  },
+  "agents": {
+    "research-bot": {
+      "team": "research",
+      "per_transaction_limit": "100.00",
+      "daily_limit": "150.00",
+      "monthly_limit": "1000.00",
+      "approval_above": "50.00",
+      "allowed_categories": ["software", "data", "cloud"],
+      "blocked_categories": ["gambling", "gift_cards", "crypto"],
+      "new_merchant_approval": true,
+      "split_window_seconds": 900,
+      "max_transactions_per_hour": 10,
+      "require_purpose": true,
+      "mandate_ttl_seconds": 600
+    },
+    "travel-agent": {
+      "team": "ops",
+      "per_transaction_limit": "800.00",
+      "daily_limit": "1200.00",
+      "approval_above": "300.00",
+      "allowed_categories": ["travel", "lodging"],
+      "allowed_merchants": ["booking.com", "airline.example"],
+      "allowed_hours_utc": [6, 22],
+      "max_transactions_per_hour": 5
+    }
+  }
+}
