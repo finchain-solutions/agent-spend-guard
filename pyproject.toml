@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spendguard"
+version = "0.1.0"
+description = "Spending limits, human approval and single-use payment mandates for AI agents, with an MCP server"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "FinChain Solutions"}]
+keywords = ["ai-agents", "agentic-payments", "mcp", "spend-control", "payments", "fintech", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://finchain-solutions.com"
+Repository = "https://github.com/finchain-solutions/agent-spend-guard"
+
+[project.scripts]
+spendguard = "spendguard.cli:main"
+
+[tool.setuptools]
+packages = ["spendguard"]
