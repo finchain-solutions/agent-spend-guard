@@ -1,0 +1,14 @@
+{
+  "database": "spendguard.db",
+  "policy_file": "policy.example.json",
+  "mandate_secret_env": "SPENDGUARD_MANDATE_SECRET",
+  "api": {"host": "127.0.0.1", "port": 8090},
+  "keys": {
+    "admin_env": "SPENDGUARD_ADMIN_KEY",
+    "executor_env": "SPENDGUARD_EXECUTOR_KEY",
+    "agents": {
+      "research-bot": "SPENDGUARD_KEY_RESEARCH_BOT",
+      "travel-agent": "SPENDGUARD_KEY_TRAVEL_AGENT"
+    }
+  }
+}
