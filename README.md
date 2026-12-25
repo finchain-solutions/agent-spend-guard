@@ -1,5 +1,9 @@
 # Agent Spend Guard
 
+[![tests](https://github.com/finchain-solutions/agent-spend-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/finchain-solutions/agent-spend-guard/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 **Let AI agents buy things without giving them your card.**
 
 `spendguard` sits between AI agents and money. An agent asks to pay; the guard
@@ -60,7 +64,7 @@ Requires Python 3.10 or newer.
 git clone https://github.com/finchain-solutions/agent-spend-guard.git
 cd agent-spend-guard
 python -m spendguard demo                   # scripted walk-through, no network
-python -m unittest discover -s tests -v     # 32 tests
+python -m unittest discover -s tests -v     # 34 tests
 ```
 
 Demo output (shortened):

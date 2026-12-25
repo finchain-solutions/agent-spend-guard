@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spendguard"
-version = "0.1.0"
+version = "1.0.1"
 description = "Spending limits, human approval and single-use payment mandates for AI agents, with an MCP server"
 readme = "README.md"
 requires-python = ">=3.10"

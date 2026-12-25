@@ -34,7 +34,7 @@ def resolve_key(keys: dict, presented: str):
 
 def build_handler(guard, keys: dict):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "spendguard/0.1"
+        server_version = "spendguard/1.0"
         sys_version = ""
 
         def log_message(self, fmt, *args):
@@ -61,7 +61,7 @@ def build_handler(guard, keys: dict):
                 length = int(self.headers.get("Content-Length") or 0)
             except ValueError:
                 return None
-            if length > MAX_BODY:
+            if not 0 <= length <= MAX_BODY:  # rfile.read(-1) would wait until the client disconnects
                 return None
             try:
                 body = json.loads(self.rfile.read(length) or b"{}")

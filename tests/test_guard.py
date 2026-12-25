@@ -113,6 +113,14 @@ class LifecycleTest(unittest.TestCase):
         self.assertIn("velocity", rules(pay(guard)))
 
 
+class IdempotencyKeyTest(unittest.TestCase):
+    def test_long_keys_are_refused_not_cut(self):
+        guard, _ = make_guard()
+        pay(guard, idempotency_key="k" * 128)
+        with self.assertRaises(GuardError):
+            pay(guard, idempotency_key="k" * 128 + "2")
+
+
 class KillSwitchTest(unittest.TestCase):
     def test_freeze_revokes_and_blocks(self):
         guard, _ = make_guard()

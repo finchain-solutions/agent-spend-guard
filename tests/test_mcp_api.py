@@ -1,5 +1,6 @@
 import json
 import os
+import socket
 import subprocess
 import sys
 import tempfile
@@ -163,6 +164,12 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(view["status"], "denied")
         self.assertEqual(self.call("POST", "/v1/payments", AGENT_KEY, {"amount": 1.5})[0], 400)
         self.assertEqual(self.call("GET", "/v1/nothing", ADMIN)[0], 404)
+
+    def test_negative_content_length_does_not_block_the_server(self):
+        with socket.create_connection(self.server.server_address, timeout=5) as sock:
+            sock.sendall(b"POST /v1/payments HTTP/1.1\r\nHost: x\r\nAuthorization: Bearer "
+                         + AGENT_KEY.encode() + b"\r\nContent-Length: -1\r\n\r\n")
+            self.assertIn(b" 400 ", sock.recv(100))
 
     def test_key_requirements(self):
         with self.assertRaises(ValueError):

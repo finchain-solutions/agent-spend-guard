@@ -5,7 +5,7 @@ from .policy import PolicyError, PolicySet
 from .rules import APPROVED, DENIED, PENDING_APPROVAL, PaymentRequest, Usage, decide, evaluate
 from .store import Store
 
-__version__ = "0.1.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "APPROVED", "DENIED", "PENDING_APPROVAL", "Conflict", "Forbidden", "GuardError", "McpServer",

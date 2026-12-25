@@ -82,7 +82,9 @@ class SpendGuard:
         except (TypeError, ValueError) as exc:
             raise GuardError(str(exc)) from None
         purpose = str(purpose or "").strip()[:500]
-        key = None if idempotency_key in (None, "") else str(idempotency_key)[:128]
+        key = None if idempotency_key in (None, "") else str(idempotency_key)
+        if key is not None and len(key) > 128:  # cutting it could make two different payments share a key
+            raise GuardError("idempotency_key must be at most 128 characters")
         fingerprint = hashlib.sha256(json.dumps([minor, currency, merchant, category, purpose]).encode()).hexdigest()
 
         with self.store.transaction():
